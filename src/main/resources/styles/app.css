@@ -1,0 +1,472 @@
+/* ==========================================================================
+   Robotic Surgery Operating Room — Activity Selection Scheduler
+   Clean Clinical Operations UI Theme
+   ========================================================================== */
+
+.root {
+    -fx-font-family: "Segoe UI", "Inter", "System", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #0F172A;
+}
+
+/* Top Header Bar */
+.header-bar {
+    -fx-background-color: linear-gradient(to right, #0B3954, #0F4C5C);
+    -fx-padding: 12 20 12 20;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.16), 10, 0, 0, 2);
+}
+
+.app-icon-badge {
+    -fx-background-color: #14B8A6;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+    -fx-max-width: 38;
+    -fx-max-height: 38;
+    -fx-alignment: center;
+    -fx-background-radius: 10;
+}
+
+.header-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #BAE6FD;
+    -fx-font-size: 12px;
+}
+
+.file-indicator {
+    -fx-background-color: rgba(255, 255, 255, 0.12);
+    -fx-text-fill: #E2E8F0;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 11.5px;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(255, 255, 255, 0.22);
+    -fx-border-radius: 6;
+}
+
+.file-indicator-dirty {
+    -fx-background-color: rgba(245, 158, 11, 0.22);
+    -fx-text-fill: #FEF3C7;
+    -fx-border-color: rgba(251, 191, 36, 0.65);
+}
+
+/* Header Toolbar Buttons */
+.header-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.13);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(255, 255, 255, 0.22);
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.header-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.24);
+}
+
+.header-btn-accent {
+    -fx-background-color: #14B8A6;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent;
+}
+
+.header-btn-accent:hover {
+    -fx-background-color: #0D9488;
+}
+
+/* KPI Cards */
+.kpi-strip {
+    -fx-padding: 12 16 4 16;
+}
+
+.kpi-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 11 14 11 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 6, 0, 0, 1);
+}
+
+.kpi-card-highlight {
+    -fx-border-color: #0D9488;
+    -fx-border-width: 1.5;
+    -fx-background-color: linear-gradient(to bottom right, #FFFFFF, #F0FDFA);
+}
+
+.kpi-label {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+.kpi-value {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+}
+
+.kpi-value-teal {
+    -fx-text-fill: #0F766E;
+}
+
+.kpi-sub {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11px;
+}
+
+/* Main Cards */
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 12 14 12 14;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.04), 8, 0, 0, 1);
+}
+
+.card-title {
+    -fx-text-fill: #0F172A;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.card-subtitle {
+    -fx-text-fill: #64748B;
+    -fx-font-size: 11.5px;
+}
+
+.field-label {
+    -fx-text-fill: #334155;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: 600;
+}
+
+.text-field {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 9 6 9;
+    -fx-font-size: 12.5px;
+}
+
+.text-field:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #0D9488;
+    -fx-border-width: 1.5;
+}
+
+.mono-field {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+}
+
+.validation-error {
+    -fx-text-fill: #BE123C;
+    -fx-background-color: #FFF1F2;
+    -fx-border-color: #FECDD3;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 9 5 9;
+    -fx-font-size: 11.5px;
+}
+
+/* Standard Action Buttons */
+.primary-btn {
+    -fx-background-color: #0F766E;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+    -fx-padding: 7 14 7 14;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #0D9488;
+}
+
+.primary-btn:pressed {
+    -fx-background-color: #115E59;
+}
+
+.secondary-btn {
+    -fx-background-color: #F1F5F9;
+    -fx-text-fill: #1E293B;
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 6;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.secondary-btn:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.danger-btn {
+    -fx-background-color: #FFF1F2;
+    -fx-text-fill: #BE123C;
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+    -fx-padding: 6 12 6 12;
+    -fx-background-radius: 6;
+    -fx-border-color: #FDA4AF;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.danger-btn:hover {
+    -fx-background-color: #FFE4E6;
+}
+
+.step-btn {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #0F172A;
+    -fx-font-weight: 600;
+    -fx-font-size: 11.5px;
+    -fx-padding: 4 9 4 9;
+    -fx-background-radius: 5;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 5;
+    -fx-cursor: hand;
+}
+
+.step-btn:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+.step-btn-active {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-border-color: #F59E0B;
+}
+
+/* Status Pills */
+.badge-selected {
+    -fx-background-color: #CCFBF1;
+    -fx-text-fill: #0F766E;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 10;
+}
+
+.badge-skipped {
+    -fx-background-color: #FFE4E6;
+    -fx-text-fill: #BE123C;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 10;
+}
+
+.legend-chip-selected {
+    -fx-background-color: #0D9488;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 9;
+}
+
+.legend-chip-skipped {
+    -fx-background-color: #E2E8F0;
+    -fx-text-fill: #475569;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: 600;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 9;
+    -fx-border-color: #E11D48;
+    -fx-border-radius: 9;
+    -fx-border-width: 0 0 0 3;
+}
+
+.legend-chip-step {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #92400E;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 8 2 8;
+    -fx-background-radius: 9;
+    -fx-border-color: #F59E0B;
+    -fx-border-radius: 9;
+}
+
+/* Tables */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 32;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #475569;
+    -fx-font-size: 11.5px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #F1F5F9 transparent;
+    -fx-cell-size: 31;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FAFCFF;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F0FDFA;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #CCFBF1;
+    -fx-text-fill: #0F172A;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: #0F172A;
+}
+
+.table-cell {
+    -fx-alignment: center-left;
+    -fx-padding: 0 8 0 8;
+    -fx-font-size: 12px;
+}
+
+.mono-cell {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+}
+
+/* SplitPane & TabPane */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.split-pane > .split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 5 0 5;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: transparent transparent #E2E8F0 transparent;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-padding: 4 6 0 6;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-padding: 6 14 6 14;
+    -fx-background-radius: 6 6 0 0;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0 #E2E8F0 #FFFFFF #E2E8F0;
+    -fx-border-radius: 6 6 0 0;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+    -fx-font-size: 12px;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #0F766E;
+    -fx-font-weight: bold;
+}
+
+/* Timeline ScrollPane */
+.timeline-scroll {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+}
+
+.timeline-scroll > .viewport {
+    -fx-background-color: #FFFFFF;
+}
+
+/* Pseudocode & Algorithm Reference */
+.pseudocode-box {
+    -fx-background-color: #0F172A;
+    -fx-text-fill: #E2E8F0;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+    -fx-padding: 12 14 12 14;
+    -fx-background-radius: 8;
+}
+
+.theory-box {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #E2E8F0;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12 10 12;
+}
+
+.theory-heading {
+    -fx-text-fill: #0F4C5C;
+    -fx-font-weight: bold;
+    -fx-font-size: 12.5px;
+}
+
+.theory-body {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+}
+
+/* Bottom Status Bar */
+.status-bar {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E2E8F0 transparent transparent transparent;
+    -fx-padding: 6 18 6 18;
+}
+
+.status-text {
+    -fx-text-fill: #334155;
+    -fx-font-size: 12px;
+}
+
+.shortcut-hint {
+    -fx-text-fill: #94A3B8;
+    -fx-font-size: 11px;
+}
