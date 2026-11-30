@@ -21,7 +21,6 @@ public final class ScheduleResult {
     private final List<SurgeryRequest> skippedActivities;
     private final List<AlgorithmStep> steps;
     private final boolean alreadySorted;
-    private final int sortComparisons;
     private final long executionTimeNanos;
 
     private final Set<String> selectedIds;
@@ -34,7 +33,6 @@ public final class ScheduleResult {
             List<SurgeryRequest> skippedActivities,
             List<AlgorithmStep> steps,
             boolean alreadySorted,
-            int sortComparisons,
             long executionTimeNanos
     ) {
         this.inputCount = inputCount;
@@ -43,7 +41,6 @@ public final class ScheduleResult {
         this.skippedActivities = List.copyOf(skippedActivities);
         this.steps = List.copyOf(steps);
         this.alreadySorted = alreadySorted;
-        this.sortComparisons = sortComparisons;
         this.executionTimeNanos = executionTimeNanos;
 
         Set<String> ids = new HashSet<>();
@@ -67,7 +64,6 @@ public final class ScheduleResult {
                 List.of(),
                 List.of(),
                 true,
-                0,
                 executionTimeNanos
         );
     }
@@ -94,10 +90,6 @@ public final class ScheduleResult {
 
     public boolean alreadySorted() {
         return alreadySorted;
-    }
-
-    public int sortComparisons() {
-        return sortComparisons;
     }
 
     public long executionTimeNanos() {
@@ -160,6 +152,6 @@ public final class ScheduleResult {
         if (inputCount <= 1 || alreadySorted) {
             return "O(n) (input already sorted by f_i)";
         }
-        return "O(n log n) (Merge Sort + O(n) greedy scan)";
+        return "O(n + k) = O(n) (Stable Counting Sort, k = 1440 + greedy scan)";
     }
 }

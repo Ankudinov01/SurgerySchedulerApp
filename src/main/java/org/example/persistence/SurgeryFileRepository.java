@@ -176,7 +176,7 @@ public final class SurgeryFileRepository {
             writer.newLine();
             writer.write("  ROBOTIC SURGERY OPERATING ROOM — OPTIMAL DAILY SCHEDULE REPORT");
             writer.newLine();
-            writer.write("  Algorithm: Greedy Activity Selection (Earliest Finish Time First)");
+            writer.write("  Algorithm: Improved Greedy Activity Selection (Stable Counting Sort, 1..1440)");
             writer.newLine();
             writer.write("  Generated: " + LocalDateTime.now().format(REPORT_TIMESTAMP));
             writer.newLine();
@@ -200,7 +200,6 @@ public final class SurgeryFileRepository {
                     result.utilizationWithinSpanPercent()));
             writer.write(String.format("  Observed complexity              : %s%n",
                     result.observedComplexitySummary()));
-            writer.write(String.format("  Merge Sort comparisons           : %d%n", result.sortComparisons()));
             writer.newLine();
 
             writer.write("OPTIMAL OPERATING ROOM SCHEDULE (S)");

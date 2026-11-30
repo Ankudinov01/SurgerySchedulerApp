@@ -9,24 +9,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Greedy Activity Selection solver for the Robotic Surgery Operating Room problem.
- *
- * <p>Implements the exact Greedy Algorithm exploiting:
- * <ol>
- *     <li><b>Optimal Substructure:</b> Including activity {@code a_k} leaves optimal subproblems
- *         of compatible activities before and after {@code a_k}.</li>
- *     <li><b>Greedy Choice Property:</b> Repeatedly picking the compatible activity with the
- *         earliest finish time {@code f_i} leaves the maximum remaining room time for subsequent surgeries.</li>
- * </ol>
+ * Improved Greedy Activity Selection solver for the Robotic Surgery Operating Room problem
+ * using a Stable Counting Sort over the bounded daily finish-time range {@code 1..1440}.
  *
  * <p><b>Complexity:</b>
  * <ul>
- *     <li>Time: {@code O(n log n)} using stable Merge Sort + {@code O(n)} linear scan
- *         (or {@code O(n)} when input is already sorted by {@code f_i}).</li>
- *     <li>Auxiliary Space (scan): {@code O(1)} tracking {@code lastFinish} (excluding output list and Merge Sort buffer).</li>
+ *     <li>Time: {@code O(n + k)} with {@code k = 1440} (linear {@code O(n)}),
+ *         or a single {@code O(n)} pass when input is already sorted by finish time {@code f_i}.</li>
+ *     <li>Space: {@code O(n + k)} for Stable Counting Sort output and count arrays ({@code O(1)} auxiliary scan space).</li>
  * </ul>
  */
 public final class ActivitySelectionSolver {
+
+    private static final int MAX_FINISH_MINUTE = TimeUtils.MAX_MINUTES; // 1440
 
     /**
      * Computes a maximum-cardinality set of mutually compatible surgeries for the single
@@ -34,85 +29,83 @@ public final class ActivitySelectionSolver {
      *
      * <p>Pseudocode implemented directly:
      * <pre>{@code
-     * if A is empty then
-     *     return empty list
+     * IMPROVED_GREEDY(requests):
+     *     if requests is empty:
+     *         return []
      *
-     * sort A by finish time f in non-decreasing order
+     *     ordered <- copy of requests
      *
-     * S <- [ A[1] ]
-     * last_Selected_Index <- 1
-     * lastFinish <- A[1].f
+     *     if ordered is not sorted by finish time:
+     *         ordered <- STABLE_COUNTING_SORT(ordered, range 1..1440)
      *
-     * for i <- 2 to n do
-     *     if A[i].s >= lastFinish then
-     *         append A[i] to S
-     *         lastFinish <- A[i].f
-     * return S
+     *     selected <- []
+     *     lastFinish <- 0
+     *
+     *     for request in ordered:
+     *         if request.start >= lastFinish:
+     *             append request to selected
+     *             lastFinish <- request.finish
+     *     return selected
      * }</pre>
      */
     public ScheduleResult solve(List<SurgeryRequest> requests) {
         long startNanos = System.nanoTime();
 
-        // if A is empty then return empty list
+        // if requests is empty: return []
         if (requests == null || requests.isEmpty()) {
             return ScheduleResult.empty(System.nanoTime() - startNanos);
         }
 
         int n = requests.size();
-        SurgeryRequest[] sorted = requests.toArray(new SurgeryRequest[0]);
 
-        // Check in O(n) whether input is already sorted in monotonically increasing order of f_i
-        boolean alreadySorted = isSortedByFinishTime(sorted);
-        int sortComparisons = 0;
+        // ordered <- copy of requests
+        SurgeryRequest[] ordered = requests.toArray(new SurgeryRequest[0]);
 
+        // if ordered is not sorted by finish time:
+        //     ordered <- STABLE_COUNTING_SORT(ordered, range 1..1440)
+        boolean alreadySorted = isSortedByFinishTime(ordered);
         if (!alreadySorted) {
-            // Step 1: Sort all n activities so that f_1 <= f_2 <= ... <= f_n using Merge Sort O(n log n)
-            SurgeryRequest[] buffer = new SurgeryRequest[n];
-            sortComparisons = mergeSortByFinishTime(sorted, buffer, 0, n - 1);
+            ordered = stableCountingSortByFinishTime(ordered);
         }
 
+        // selected <- []
+        // lastFinish <- 0
         List<SurgeryRequest> selected = new ArrayList<>();
         List<SurgeryRequest> skipped = new ArrayList<>();
         List<AlgorithmStep> steps = new ArrayList<>(n);
 
-        // Step 2: Select the first activity a_1 (earliest finish time overall)
-        SurgeryRequest first = sorted[0];
-        selected.add(first);
-        int lastFinish = first.finishMinutes();
-        String lastSelectedId = first.id();
+        int lastFinish = 0;
+        String lastSelectedId = null;
 
-        steps.add(new AlgorithmStep(
-                1,
-                first,
-                null,
-                true,
-                lastFinish,
-                null,
-                "First activity (earliest f_1 = " + first.formattedFinish() + ")",
-                "Selected a_1: finishes earliest overall (" + first.formattedFinish()
-                        + "), maximizing remaining operating room time."
-        ));
-
-        // Step 3: Iterate through remaining sorted activities from i = 2 to n (0-based 1..n-1)
-        for (int i = 1; i < n; i++) {
-            SurgeryRequest current = sorted[i];
+        // for request in ordered:
+        for (int i = 0; i < n; i++) {
+            SurgeryRequest request = ordered[i];
             int previousFinish = lastFinish;
 
-            if (current.startMinutes() >= lastFinish) {
-                selected.add(current);
-                lastFinish = current.finishMinutes();
-                String prevId = lastSelectedId;
-                lastSelectedId = current.id();
+            // if request.start >= lastFinish:
+            if (request.startMinutes() >= lastFinish) {
+                selected.add(request);
+                lastFinish = request.finishMinutes();
 
-                String condition = current.formattedStart() + " >= " + TimeUtils.formatMinutes(previousFinish);
-                String explanation = "Compatible after " + prevId
-                        + " (sanitized by " + TimeUtils.formatMinutes(previousFinish)
-                        + "). Selected and updated lastFinish to " + current.formattedFinish() + ".";
+                String condition;
+                String explanation;
+                if (lastSelectedId == null) {
+                    condition = request.formattedStart() + " >= 00:00 (earliest f_1 = " + request.formattedFinish() + ")";
+                    explanation = "Selected first activity: finishes earliest overall (" + request.formattedFinish()
+                            + "), maximizing remaining operating room time.";
+                } else {
+                    condition = request.formattedStart() + " >= " + TimeUtils.formatMinutes(previousFinish);
+                    explanation = "Compatible after " + lastSelectedId
+                            + " (sanitized by " + TimeUtils.formatMinutes(previousFinish)
+                            + "). Selected and updated lastFinish to " + request.formattedFinish() + ".";
+                }
+
+                lastSelectedId = request.id();
 
                 steps.add(new AlgorithmStep(
                         i + 1,
-                        current,
-                        previousFinish,
+                        request,
+                        i == 0 ? null : previousFinish,
                         true,
                         lastFinish,
                         null,
@@ -120,16 +113,16 @@ public final class ActivitySelectionSolver {
                         explanation
                 ));
             } else {
-                skipped.add(current);
+                skipped.add(request);
 
-                String condition = current.formattedStart() + " < " + TimeUtils.formatMinutes(previousFinish);
+                String condition = request.formattedStart() + " < " + TimeUtils.formatMinutes(previousFinish);
                 String explanation = "Overlaps with " + lastSelectedId
                         + " (room busy until " + TimeUtils.formatMinutes(previousFinish)
                         + "). Skipped.";
 
                 steps.add(new AlgorithmStep(
                         i + 1,
-                        current,
+                        request,
                         previousFinish,
                         false,
                         previousFinish,
@@ -143,12 +136,11 @@ public final class ActivitySelectionSolver {
         long elapsedNanos = System.nanoTime() - startNanos;
         return new ScheduleResult(
                 n,
-                List.of(sorted),
+                List.of(ordered),
                 selected,
                 skipped,
                 steps,
                 alreadySorted,
-                sortComparisons,
                 elapsedNanos
         );
     }
@@ -166,59 +158,27 @@ public final class ActivitySelectionSolver {
     }
 
     /**
-     * Stable top-down Merge Sort ordering activities in monotonically non-decreasing order
-     * of finish time {@code f_i} in guaranteed {@code O(n log n)} time.
-     *
-     * @return number of key comparisons performed
+     * Stable Counting Sort ordering requests by finish time {@code f_i} in range {@code 1..1440}
+     * in {@code O(n + k)} time ({@code k = 1440}).
      */
-    private int mergeSortByFinishTime(
-            SurgeryRequest[] arr,
-            SurgeryRequest[] buffer,
-            int left,
-            int right
-    ) {
-        if (left >= right) {
-            return 0;
-        }
-        int mid = left + (right - left) / 2;
-        int comparisons = 0;
-        comparisons += mergeSortByFinishTime(arr, buffer, left, mid);
-        comparisons += mergeSortByFinishTime(arr, buffer, mid + 1, right);
-        comparisons += merge(arr, buffer, left, mid, right);
-        return comparisons;
-    }
+    private SurgeryRequest[] stableCountingSortByFinishTime(SurgeryRequest[] input) {
+        int[] count = new int[MAX_FINISH_MINUTE + 1];
 
-    private int merge(
-            SurgeryRequest[] arr,
-            SurgeryRequest[] buffer,
-            int left,
-            int mid,
-            int right
-    ) {
-        System.arraycopy(arr, left, buffer, left, right - left + 1);
-
-        int i = left;
-        int j = mid + 1;
-        int k = left;
-        int comparisons = 0;
-
-        while (i <= mid && j <= right) {
-            comparisons++;
-            // Use <= to preserve stability when two surgeries share the same finish time f_i
-            if (buffer[i].finishMinutes() <= buffer[j].finishMinutes()) {
-                arr[k++] = buffer[i++];
-            } else {
-                arr[k++] = buffer[j++];
-            }
+        for (SurgeryRequest request : input) {
+            count[request.finishMinutes()]++;
         }
 
-        while (i <= mid) {
-            arr[k++] = buffer[i++];
-        }
-        while (j <= right) {
-            arr[k++] = buffer[j++];
+        for (int minute = 1; minute <= MAX_FINISH_MINUTE; minute++) {
+            count[minute] += count[minute - 1];
         }
 
-        return comparisons;
+        SurgeryRequest[] output = new SurgeryRequest[input.length];
+        for (int i = input.length - 1; i >= 0; i--) {
+            SurgeryRequest request = input[i];
+            int position = --count[request.finishMinutes()];
+            output[position] = request;
+        }
+
+        return output;
     }
 }
